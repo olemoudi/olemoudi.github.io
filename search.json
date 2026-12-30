@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% for post in site.posts %}{"url":{{ post.url | jsonify }},"text":{{ post.content | strip_html | normalize_whitespace | prepend: " " | prepend: post.title | append: " " | append: post.categories | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]

@@ -1,0 +1,5 @@
+<ul class="categories" aria-label="Categories">
+  {%- for category in include.categories %}
+  <li><a href="/category/{{ category }}"{% if category == include.current %} aria-current="page"{% endif %}>{{ category }}</a></li>
+  {%- endfor %}
+</ul>

@@ -1,51 +1,20 @@
-title: /
+title: Martín Obiols
 description: Martín Obiols personal site
 author: Martín Obiols
-twitter: https://twitter.com/olemoudi
-about: Random InfoSec Rants
-disqus_shortname: makensi
-google_analytics: UA-11822210-1 
+intro: Security Engineer interested in Web and Mobile Security. I sometimes write about secure development, trends, no-nonsense security and trade-offs.
 avatar_url: /static/img/avatar.jpg
-
-enableTags: true
-tagarray: []
-
-#collections:
-#  project:
-#    output: true
-#    permalink: /project/:path/
+twitter_username: olemoudi
 
 social:
-    - icon: fa-twitter
-      link: "https://twitter.com/olemoudi"
-    - icon: fa-linkedin
-      link: "https://linkedin.com/in/mobiols"
-    - icon: fa-github
-      link: "https://github.com/olemoudi"
+  - text: Twitter
+    link: "https://twitter.com/olemoudi"
+  - text: LinkedIn
+    link: "https://linkedin.com/in/mobiols"
+  - text: GitHub
+    link: "https://github.com/olemoudi"
 
-share:
-  twitter_username: olemoudi
-  fb_appid: 1
-
-urls:
-    - text: About Me
-      url: /about/
-    - text: XML Feed
-      url: /feed.xml
-
-url: "https://olemoudi.github.io"
+# Post URLs are /:categories/:year/:month/:day/:title.html (Jekyll's default).
+# Adding a permalink or timezone here, or reordering a post's categories, breaks them.
+url: "https://makensi.es"
 baseurl: ""
-paginate: 20
-per_page: 20
-paginate_path: "/page/:num/"
 markdown: kramdown
-gems:
-  - jekyll-paginate
-  - jekyll-gist
-
-compress_html:
-  clippings: all
-  comments: ["<!-- ", " -->"]
-  endings: all
-  ignore:
-    envs: ['development']
