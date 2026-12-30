@@ -18,7 +18,7 @@ At first, they seem to have a point here. VLC software update distribution (simi
 
 To mitigate the obvious risk of rogue or malicious package distribution posing as official packages, maintainer signs binaries and introduces some sort of signature check before applying downloaded updates. This effectively reduces the security of the scheme to a mere *has this package been modified since the original maintainer created it?*
 
-In certain distribution models, this reduction seems to make sense from a slightly limited threat modelling point of view and  some people have bothered to [explain it carefully](https://whydoesaptnotusehttps.com/). Limited because it rules out the possibility of potential crypto fails or bugs.
+In certain distribution models, this reduction seems to make sense from a slightly limited threat modelling point of view and  some people have bothered to [explain it carefully](https://web.archive.org/web/20190123000658/https://whydoesaptnotusehttps.com/). Limited because it rules out the possibility of potential crypto fails or bugs.
 
 It is true that, when talking about software distribution, it is generally more crucial to sign binaries that it is to transmit updates over secure channels. This is one of the reasons Apple got away with updates over HTTP up until iOS 10 (they did control the mirrors though). Typically, one can find distribution channels over TLS through unofficial mirrors that do not provide signature checking. At most, they provide text signatures and shift the responsibility of checking package signatures to the end user by bundling hashes with each download. 
 

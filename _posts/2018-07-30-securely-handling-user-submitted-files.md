@@ -38,7 +38,7 @@ Now the tricky parts: carefully evaluate if you can afford to re-encode every fi
 
 This of course depends on the array of formats that you accept but typically for images should be a must-do for every app.
 
-Establish additional rules of engagement before attempting encoding operations. Some very small images can actually have 6-digit pixel resolutions and [1kbyte zipfiles extract to thousands of gigabytes](http://www.unforgettable.dk/)
+Establish additional rules of engagement before attempting encoding operations. Some very small images can actually have 6-digit pixel resolutions and [1kbyte zipfiles extract to thousands of gigabytes](https://web.archive.org/web/20180731205303/http://unforgettable.dk/)
 
 Processing user-submitted files is like strolling on thin ice. Also you should tune in to updates in your [third party encoding libraries](https://imagetragick.com/  )
 

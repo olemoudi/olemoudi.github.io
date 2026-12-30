@@ -7,7 +7,7 @@ tags: [foo, bar]                      # (custom) tags only for meta `property="a
 image: whatsapp.jpg            # (custom) image only for meta `property="og:image"`, save your image # inside path of `static/img/_posts`
 ---
 
-# Before you read this
+## Before you read this
 
 This article is a collection of relevant information and reference links to enrich the discussion of whether unauthorized parties can obtain access to WhatsApp messages without user explicit consent.
 
@@ -25,9 +25,52 @@ This article is divided into the following major sections:
 3. [Additional Relevant Information on the Security of your Chats](#plus)
 3. [Conclusion](#conclusion)
 
+<details class="toc">
+<summary>All subsections</summary>
+<ol>
+  <li><a href="#intro">Introduction &amp; Context</a></li>
+  <li><a href="#understanding">Understanding End-to-End Encryption (E2EE)</a>
+    <ul>
+      <li><a href="#tls">How encrypted communications typically work</a></li>
+      <li><a href="#e2ee">Enter End-to-End Encryption</a></li>
+      <li><a href="#other">WhatsApp has E2EE, how about other platforms?</a></li>
+      <li><a href="#otherbad">Which platforms are not end-to-end encrypted?</a></li>
+    </ul>
+  </li>
+  <li><a href="#trust">The Trust Factor</a></li>
+  <li><a href="#badcontext">Context suggesting WhatsApp could be eavesdropped</a>
+    <ul>
+      <li><a href="#sample">A sample of past privacy related Facebook incidents</a></li>
+      <li><a href="#suggest">What does the previous sample suggest?</a></li>
+      <li><a href="#badle">Relationship with Law Enforcement</a></li>
+      <li><a href="#clumsy">Plain Clumsyness</a></li>
+    </ul>
+  </li>
+  <li><a href="#goodcontext">Context suggesting WhatsApp messages cannot be read by third parties (not even themselves)</a>
+    <ul>
+      <li><a href="#goodle">WhatsApp Law Enforcement Guidelines</a></li>
+      <li><a href="#nobackdoors">Publicly advertised no backdoors policy</a></li>
+      <li><a href="#moxie">Competitors publicly vowing for WhatsApp E2EE</a></li>
+      <li><a href="#core">When privacy is core business: The San Bernardino Case</a></li>
+    </ul>
+  </li>
+  <li><a href="#plus">Additional Relevant Information on the Security of your Chats</a>
+    <ul>
+      <li><a href="#bugs">Bugs on client software</a></li>
+      <li><a href="#backups">WhatsApp Backups</a></li>
+      <li><a href="#metadata">The Metadata is the actual Message</a></li>
+      <li><a href="#limbo">Automatic Message retransmission</a></li>
+      <li><a href="#abuse">E2EE, Content moderation and Abuse</a></li>
+    </ul>
+  </li>
+  <li><a href="#conclusion">Conclusion</a></li>
+</ol>
+</details>
+
+<a name="intro"></a>
 ## [Introduction & Context](#intro)
 
-<div style="text-align:center"><img src="/static/img/e2ee/banner.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/banner.png" width="1322" height="418" alt="Person in the dark holding up a phone that shows the WhatsApp logo"></div>
  
   
   
@@ -35,7 +78,7 @@ Much has been written about the privacy tax that companies impose on their users
 
 WhatsApp has gotten its fair share of heat in this regard, and it is understandable. Users intensively use this platform to send hundreds of messages each day without paying a single cent for the service. This situation raises some eyebrows and probably suggests that something is amiss with the whole deal. Is Facebook profitting somehow off the memes I send through WhatsApp? 
 
-It is hard to grasp the exact business model behind reading what [1.6 billion users](https://www.messengerpeople.com/global-messenger-usage-statistics/) send to each other. However, given the obvious vantage point it would serve to Law-enforcement agencies or the US Goverment and given Facebook track record on privacy decisions it seems natural to just think users are giving away at least part of their privacy. 
+It is hard to grasp the exact business model behind reading what [1.6 billion users](https://web.archive.org/web/20200326001944/https://www.messengerpeople.com/global-messenger-usage-statistics/) send to each other. However, given the obvious vantage point it would serve to Law-enforcement agencies or the US Goverment and given Facebook track record on privacy decisions it seems natural to just think users are giving away at least part of their privacy. 
 
 But how much privacy are users giving away?
 
@@ -45,33 +88,33 @@ Let's present some relevant information to help us get a clearer picture.
 ## [Understanding End-to-End Encryption (E2EE)](#understanding)
 
 <a name="tls"></a>
-# [How encrypted communications typically work](#tls)
+### [How encrypted communications typically work](#tls)
 
 First, let's see how the most common form of channel encryption works: [**Transport Layer Security or TLS**](https://en.wikipedia.org/wiki/Transport_Layer_Security).
 
 Whenever you connect to your bank, to an ecommerce or, thankfully in 2020, to [almost any site](https://transparencyreport.google.com/https/overview?hl=en) your device establishes an encrypted communication channel to protect the confidentiality of the data you receive or send to that server. Typically, this happens as shown in the following picture. As you can see, potential eavesdroppers that happen to live between you and the server cannot read or modify the exchanged data because they don't have the decryption key.
 
-<div style="text-align:center"><img src="/static/img/e2ee/tls.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/tls.png" width="1120" height="377" alt="Two people chat through a server. Each connection to the server is encrypted, and an eavesdropper on the network cannot read the messages."></div>
 
 If you happen to be sending data to someone else, the server typically needs to act as a man in the middle of that communication. In this situation, eavesdroppers still cannot read or modify the data you send. But here's the catch: **the server can**. Why? because the encrypted TLS channels only happen in the two legs of the trip, but not the middle point. The encryption key agreement in TLS happens twice, first between you and the server and then, between the server and the recipient. This means the server has the two decryption keys for each encrypted TLS connection. 
 
-<div style="text-align:center"><img src="/static/img/e2ee/tls2.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/tls2.png" width="919" height="325" alt="The same chat, encrypted on both connections. The owner of the server can read the messages as they pass through it."></div>
 
 As shown in the picture, this means **the owner of the service can, in theory, read and modify everything that you send**. This does not mean that he should, but the option is there. This is why free services (and even paid ones) posture on user privacy becomes iffy. How do you know the owner is behaving? Often you can't.
 
 Regardless, for particularly sensitive communications **the point might not be who else has the capability to read the messages, but if anyone can at all**. In this sense, regardless of the ethics or business model of the service owner, the opportunity remains available for law enforcement, state agencies and malicious actors alike.
 
-<div style="text-align:center"><img src="/static/img/e2ee/tls3.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/tls3.png" width="922" height="334" alt="The same chat. Police and spies with access to the server can also read the messages."></div>
 
 
 <a name="e2ee"></a>
-# [Enter End-to-End Encryption](#e2ee)
+### [Enter End-to-End Encryption](#e2ee)
 
 Alternatively and typically on top of the previously shown TLS scenario, the sender and the recipient can utilize encryption and decryption keys only the two of them agree on in a pairwise fashion. This means no one but them has the ability to encrypt or decrypt messages into or from the channel.
 
 In theory, the first thing they need to do is to reach an agreement on the keys to be used. Ideally this should happen directly between the sender and recipient, without intermediaries, and frequently through some sort of physical interaction.
 
-<div style="text-align:center"><img src="/static/img/e2ee/e2ee.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/e2ee.png" width="337" height="147" alt="Two people shake hands under a padlock: they agree on a key directly."></div>
 
 **In practice, this is rarely done**. Most platforms incorporate security trade-offs in this step where this agreement is by reached by default. This initial authentication is granted based on some other known info such as the phone number that is used. WhatsApp in this case, by forcing users to go through a [phone number proof of ownership](https://faq.whatsapp.com/en/kaios/26000179/), implicitly authenticates users (which might not be [the same thing](https://makensi.es/phishing/mobile/mfa/2018/12/20/Why-SMS-Swapping-is-still-a-thing.html))
 
@@ -79,11 +122,11 @@ In theory, the first thing they need to do is to reach an agreement on the keys 
 
 On top of that, WhatsApp offers the posibility to verify the party with access to an established chat by doing a close contact [QR ceremony](https://faq.whatsapp.com/en/general/28030015). Unless you actually conduct this ceremony with your contacts, you are not actually authenticating users but their phone numbers. 
 
-<div style="text-align:center"><img src="/static/img/e2ee/e2ee2.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/e2ee2.png" width="350" height="166" alt="Two people compare the QR codes shown on their phones."></div>
 
 Then with this agreement, you can establish a secure end-to-end encrypted channel with the other party in a way that not even the platform owner could read or modify the data. 
 
-<div style="text-align:center"><img src="/static/img/e2ee/e2ee3.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/e2ee3.png" width="910" height="335" alt="An end-to-end encrypted channel runs from phone to phone inside the encrypted connections to the server. Police and spies at the server cannot read the messages."></div>
 
 For protocols like the one used by WhatsApp (Signal protocol), the technical side of how this is actually accomplished is [publicly documented and available for review](https://www.whatsapp.com/security/WhatsApp-Security-Whitepaper.pdf). For other protocols, it is not and this fact sometimes puts their security [under scrutiny](https://news.ycombinator.com/item?id=6916860). This of course is overwhelming for most people, so in the end, there's always a component of trust involved. [Information Security Experts](https://twitter.com/tqbf/status/951231270025158657) are here to help you, but again, some positions on the matter may vary.
 
@@ -91,7 +134,7 @@ More on that later.
 
 <a name="other"></a>
 
-# [WhatsApp has E2EE, how about other platforms?](#other)
+### [WhatsApp has E2EE, how about other platforms?](#other)
 
 Once we understand what E2EE means, when choosing a platform to communicate with your contacts, you may want to do an informed decision on which one actually provides you with this sort of protection.
 
@@ -99,7 +142,7 @@ With dozens of instant-messaging platforms sprouting every year, it would be poi
 
 **Information about the availablity of E2EE on a platform should be easy to find**. It makes sense for the provider to advertise this implementation as much as possible but **it is also important to understand potential loopholes or misleading statements**.
 
-For the case at hand, [WhatsApp advertises their implementation of E2EE](https://faq.whatsapp.com/en/general/28030015/?category=5245250) based on the Signal Protocol by Open Whisper Systems, which is the de-facto standard and [industry acclaimed](http://previous-recipients.levchinprize.com/2/) baseline for E2EE. WhatsApp also [points out](https://faq.whatsapp.com/en/android/28030015/) that E2EE is implemented by default and it is not possible to disable it. 
+For the case at hand, [WhatsApp advertises their implementation of E2EE](https://faq.whatsapp.com/en/general/28030015/?category=5245250) based on the Signal Protocol by Open Whisper Systems, which is the de-facto standard and [industry acclaimed](https://web.archive.org/web/20200408134416/http://previous-recipients.levchinprize.com/2/) baseline for E2EE. WhatsApp also [points out](https://faq.whatsapp.com/en/android/28030015/) that E2EE is implemented by default and it is not possible to disable it. 
 
 On the other hand, some platforms such as [Telegram](https://telegram.org/) offer E2EE as a opt-in feature. You need to explicitly enable it by creating what they call a [secret-chat](https://telegram.org/faq#secret-chats). This lack of enforcement by default raises some criticism from the security industry. As [others have put it](https://www.imperialviolet.org/2016/05/16/agility.html), _you should have only one joint and keep it well oiled_.
 
@@ -113,7 +156,7 @@ And then the case of dubious marketing. For example [Zoom was caught recently](h
 
 <a name="otherbad"></a>
 
-# [Which platforms are not end-to-end encrypted?](#otherbad)
+### [Which platforms are not end-to-end encrypted?](#otherbad)
 
 Short answer: most.
 
@@ -127,7 +170,7 @@ In absence of any information, you should assume that the data you send over the
 
 ## [The Trust Factor](#trust)
 
-Earlier in the article, we introduced the trust factor that affects the choice of platforms to communicate. [Ben Nagy](https://twitter.com/rantyben) was very eloquent years ago when he wrote about the implications of *[outsourcing understanding](https://lists.immunityinc.com/pipermail/dailydave/2013-September/000450.html)*.
+Earlier in the article, we introduced the trust factor that affects the choice of platforms to communicate. [Ben Nagy](https://twitter.com/rantyben) was very eloquent years ago when he wrote about the implications of *[outsourcing understanding](https://web.archive.org/web/20220702011547/https://lists.immunityinc.com/pipermail/dailydave/2013-September/000450.html)*.
 
 > *If you happen to actually BE a person of interest, however, "better than nothing" is actually worse than nothing. If you had zero crypto, you might actually think about the content and traffic / timing patterns of your comms. If you had no 'anonymisation' then you might actually give a shit when and from where you connect. [...] if you don't have a strong mental picture of these things BEFORE you start deploying tools and being all crypto-ninja-slash-stealth-sexy-leopard, then you're going to see exactly what that worst case outcome looks like from the inside.*
 
@@ -147,7 +190,7 @@ On top of that, their track record does not help building trust on a platform fu
 
 <a name="sample"></a>
 
-# [A sample of past privacy related Facebook incidents](#sample)
+### [A sample of past privacy related Facebook incidents](#sample)
 
 This is a by-no-means-comprehensive sample of recent news of concern from a privacy perspective. Despite WhatsApp has not suffered any major privacy incident yet, these may however help showcase examples of foreseeable incidents.
 
@@ -179,7 +222,7 @@ This is a by-no-means-comprehensive sample of recent news of concern from a priv
 
 <a name="suggest"></a>
 
-# [What does the previous sample suggest?](#suggest)
+### [What does the previous sample suggest?](#suggest)
 
 Facebook does indeed need to somehow monetize their userbase. Platform advertising seems the most straighforward source of income for them but things are more complicated than that. Seems plausible to assume quirks in EULA agreements, metadata profiling or just borderline harvesting of private data through legal loopholes will continue in the future for them to continue being profitable. In the end, users cannot find any statement saying that data shared in the platform will remain private under **all** circumstances.
 
@@ -187,11 +230,11 @@ Does this mean they have today (or want to have in the future) access to the mes
 
 <a name="badle"></a>
 
-# [Relationship with Law Enforcement](#badle)
+### [Relationship with Law Enforcement](#badle)
 
-Besides that, Facebook does publish [guidelines for Law Enforcement Authorities](https://www.facebook.com/safety/groups/law/guidelines/), clearly showing that potentially all of your data will be made available to them upon a valid subpoena. If you remember what we saw earlier about channels without E2EE, this basically means that data is available also potentially to State Actors or malicious parties that happen to compromise the Facebook Platform.
+Besides that, Facebook does publish [guidelines for Law Enforcement Authorities](https://web.archive.org/web/20200316201438/https://www.facebook.com/safety/groups/law/guidelines/), clearly showing that potentially all of your data will be made available to them upon a valid subpoena. If you remember what we saw earlier about channels without E2EE, this basically means that data is available also potentially to State Actors or malicious parties that happen to compromise the Facebook Platform.
 
-<div style="text-align:center"><img src="/static/img/e2ee/tls3.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/tls3.png" width="922" height="334" alt="The same chat. Police and spies with access to the server can also read the messages."></div>
 
 Straight from the guidelines:
 
@@ -201,7 +244,7 @@ This applies to Facebook platform, not necessarily to WhatsApp. In fact, as you 
 
 <a name="clumsy"></a>
 
-# [Plain Clumsyness](#clumsy)
+### [Plain Clumsyness](#clumsy)
 
 Ok so just because WhatsApp is owned by Facebook, which seems to be a company with certain tendency to gravitate towards private data in order to maintain business, it does not mean that they will not honor the rules of end-to-end encryption. Maybe they really want to maintain privacy and confidentiality of WhatsApp messages.
 
@@ -220,7 +263,7 @@ On top of that, unfortunately even if no failures or bugs were found on WhatsApp
 
 And this happens to be true even for companies that take pride on respect for the privacy of their users
 
-<div style="text-align:center"><img src="/static/img/e2ee/apple.png" /></div>
+<div style="text-align:center"><img src="/static/img/e2ee/apple.png" width="1011" height="481" alt="Apple billboard reading What happens on your iPhone, stays on your iPhone, next to a headline from The Verge: Serious FaceTime bug allows you to listen remotely before anyone answers."></div>
 
 [The Verge 2019](https://www.theverge.com/2019/1/28/18201383/apple-facetime-bug-iphone-eavesdrop-listen-in-remote-call-security-issue)
 
@@ -235,9 +278,9 @@ However, there are also **strong arguments that point in the opposite direction*
 
 <a name="goodle"></a>
 
-# [WhatsApp Law Enforcement Guidelines](#goodle)
+### [WhatsApp Law Enforcement Guidelines](#goodle)
 
-As we saw earlier, Facebook does include in their [guidelines for Law Enforcement Authorities](https://www.facebook.com/safety/groups/law/guidelines/) a statement that talks about disclosing private data under certain conditions. However, [WhatsApp offer its own version of the guidelines](https://faq.whatsapp.com/en/general/26000050) where the statement is a bit different.
+As we saw earlier, Facebook does include in their [guidelines for Law Enforcement Authorities](https://web.archive.org/web/20200316201438/https://www.facebook.com/safety/groups/law/guidelines/) a statement that talks about disclosing private data under certain conditions. However, [WhatsApp offer its own version of the guidelines](https://faq.whatsapp.com/en/general/26000050) where the statement is a bit different.
 
 > *A court order issued under 18 U.S.C. Section 2703(d) is required to compel the disclosure of certain records or other information pertaining to the account, **not including contents of communications**, which may include numbers blocking or blocked by the user, in addition to the basic subscriber records identified above*.
 
@@ -249,7 +292,7 @@ One could argue these are outright lies, but there are indeed cases where Law En
 
 <a name="nobackdoors"></a>
 
-# [Publicly advertised no backdoors policy](#nobackdoors)
+### [Publicly advertised no backdoors policy](#nobackdoors)
 
 WhatsApp staff have no trouble ocasionally engaging in online boards discussing news that suggest they maybe lying in their terms or that maybe there's a state agency backdoor somewhere. Here's the latest take of [Will Carthcart](https://www.linkedin.com/in/will-cathcart-9bb6605/), Head of WhatsApp, on [some news](https://www.bloomberg.com/news/articles/2019-09-28/facebook-whatsapp-will-have-to-share-messages-with-u-k-police) about potential sharing of message data to UK authorities:
 
@@ -260,7 +303,7 @@ WhatsApp staff have no trouble ocasionally engaging in online boards discussing 
 
 <a name="moxie"></a>
 
-# [Competitors publicly vowing for WhatsApp E2EE](#moxie)
+### [Competitors publicly vowing for WhatsApp E2EE](#moxie)
 
 Moxie Marlinspike co-runs the instant messaging platform known as Signal, [frequently mentioned](https://theintercept.com/2016/06/22/battle-of-the-secure-messaging-apps-how-signal-beats-whatsapp/) as the beacon of privacy and security for the industry. He was the creator of the Signal-protocol which lies at the heart of WhatsApp as their base implementation of E2EE.
 
@@ -274,7 +317,7 @@ We will examine this exact issue [later in the article](#limbo), but regading po
 
 <a name="core"></a>
 
-# [When privacy is core business: The San Bernardino Case](#core)
+### [When privacy is core business: The San Bernardino Case](#core)
 
 At this point it is undeniable that WhatsApp takes pride in the measures they have deployed to protect the privacy of your messages. The quest for earning respect and trust from your users is a long journey, in which you only need to mess things up once to lose all your progress.
 
@@ -298,7 +341,7 @@ Beyond mere E2EE technical or legal topics, there are other aspects to understan
 
 <a name="bugs"></a>
 
-# [Bugs on client software](#bugs)
+### [Bugs on client software](#bugs)
 
 **E2EE is completely vulnerable of misbehaving clients**. That is, any code on the devices that establish the E2EE communication ultimately has access to all the data you send and receive. Because of this, your data is still vulnerable to physical device compromise, proximity attacks or just rare bugs like this one from 2019.
 
@@ -311,7 +354,7 @@ Beyond mere E2EE technical or legal topics, there are other aspects to understan
 
 <a name="backups"></a>
 
-# [WhatsApp Backups](#backups)
+### [WhatsApp Backups](#backups)
 
 Since WhatsApp does not store your messages, users are encouraged to use external cloud storage services to save chat copies, namely, [Google Drive](https://faq.whatsapp.com/en/android/28000019/) and [iCloud](https://faq.whatsapp.com/en/iphone/26000285).
 
@@ -319,7 +362,7 @@ It goes without saying that those services open up another way for third parties
 
 <a name="metadata"></a>
 
-# [The Metadata is the actual Message](#metadata)
+### [The Metadata is the actual Message](#metadata)
 
 When using WhatsApp consider that the platform (and thus potentially Facebook) have access to all the metadata that you generate.
 
@@ -336,7 +379,7 @@ This data alone could be enough to cause huge impact on the privacy of most peop
 
 <a name="limbo"></a>
 
-# [Automatic Message retransmission](#limbo)
+### [Automatic Message retransmission](#limbo)
 
 [Moxie's post](https://signal.org/blog/there-is-no-whatsapp-backdoor/) defending the absence of backdoors in WhatsApp was motivated by people getting acquainted with some quirk in WhatsApp platform that is relevant to the discussion.
 
@@ -358,7 +401,7 @@ Other less prominent but equally right voices were raised against claims that th
 
 <a name="abuse"></a>
 
-# [E2EE, Content moderation and Abuse](#abuse)
+### [E2EE, Content moderation and Abuse](#abuse)
 
 E2EE is great but there's another catch: if service providers cannot look at what you send or receive... how are they supposed to fight abuse?
 

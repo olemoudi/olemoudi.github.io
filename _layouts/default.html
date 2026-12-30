@@ -7,11 +7,9 @@
   {%- assign description = page.description | default: site.description %}
   {%- assign archive_note = "This content was originally posted as a Twitter Thread. Copied here for archive purposes. Please, forgive potential typos and the succinct writing style." %}
   {%- if page.date %}{% assign description = page.content | strip_html | normalize_whitespace | remove: archive_note | strip | truncatewords: 30 %}{% endif %}
-  {%- assign share_image = site.avatar_url %}
-  {%- if page.image %}
-    {%- assign wanted = "/static/img/" | append: page.image %}
-    {%- for file in site.static_files %}{% if file.path == wanted %}{% assign share_image = wanted %}{% endif %}{% endfor %}
-  {%- endif %}
+  {%- assign card = "/static/img/cards/" | append: page.slug | append: ".png" %}
+  {%- assign share_image = "/static/img/cards/home.png" %}
+  {%- for file in site.static_files %}{% if file.path == card %}{% assign share_image = card %}{% endif %}{% endfor %}
   <title>{% if page.title %}{{ page.title | escape }} - {% endif %}{{ site.title }}</title>
   <meta name="author" content="{{ site.author }}">
   <meta name="description" content="{{ description | escape }}">
@@ -30,13 +28,16 @@
   <meta property="og:description" content="{{ description | escape }}">
   <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
   <meta property="og:image" content="{{ share_image | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}">
   {%- if page.date %}
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   {%- else %}
   <meta property="og:type" content="website">
   {%- endif %}
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@{{ site.twitter_username }}">
   <meta name="twitter:creator" content="@{{ site.twitter_username }}">
   {%- if page.content contains 'data-youtube' %}
