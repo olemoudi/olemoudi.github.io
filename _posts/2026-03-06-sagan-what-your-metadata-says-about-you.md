@@ -22,7 +22,7 @@ My favourite part is the dossier, a report with what a third party could write a
 
 ![Social network section of the dossier, with demo data](/static/img/sagan-dossier.webp){: width="1232" height="1399"}
 
-Of course, asking you to upload your whole digital life to a stranger's website to learn about privacy would be a bit rich. **Everything is processed in your browser and your data is not sent anywhere.** You don't have to take my word for it: open the network tab and check. The only thing it may download from elsewhere is a public list to translate IP addresses into countries, and the lookup happens on your side.
+Of course, asking you to upload your whole digital life to a stranger's website to learn about privacy would be somewhat contradictory, to say the least. **Everything is processed in your browser and your data is not sent anywhere.** You don't have to take my word for it: open the network tab and check. The only thing it may download from elsewhere is a public list to translate IP addresses into countries, and the lookup happens on your side.
 
 Inferences are just that, and some will be wrong. That should not be much of a relief, since whoever is profiling you may not bother to double-check either.
 
