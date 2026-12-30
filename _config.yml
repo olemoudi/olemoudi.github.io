@@ -18,3 +18,7 @@ social:
 url: "https://makensi.es"
 baseurl: ""
 markdown: kramdown
+
+# Jekyll skips dot folders unless they are listed
+include:
+  - .well-known

@@ -11,8 +11,7 @@ This content was originally posted as a [Twitter Thread](https://twitter.com/ole
 
 ---
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">Unpopular opinion of the day: <a href="https://twitter.com/hashtag/phishing?src=hash&amp;ref_src=twsrc%5Etfw">#phishing</a> awareness campaigns and teaching your users to stay frosty is a close to useless endeavour. A waste of resources. Read on to see my point (1/n) /cc <a href="https://twitter.com/troyhunt?ref_src=twsrc%5Etfw">@troyhunt</a> <a href="https://twitter.com/randomdross?ref_src=twsrc%5Etfw">@randomdross</a> <a href="https://twitter.com/sirdarckcat?ref_src=twsrc%5Etfw">@sirdarckcat</a></p>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/1062127172629028864?ref_src=twsrc%5Etfw">November 12, 2018</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">Unpopular opinion of the day: <a href="https://twitter.com/hashtag/phishing">#phishing</a> awareness campaigns and teaching your users to stay frosty is a close to useless endeavour. A waste of resources. Read on to see my point (1/n) /cc <a href="https://twitter.com/troyhunt">@troyhunt</a> <a href="https://twitter.com/randomdross">@randomdross</a> <a href="https://twitter.com/sirdarckcat">@sirdarckcat</a></p><footer>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/1062127172629028864">November 12, 2018</a></footer></blockquote>
 
    
 
@@ -26,8 +25,8 @@ In one of my past gigs we conducted regular internal phishing campaigns on emplo
 
 The bait will happen to be believable enough to someone, somewhere. It just happens.
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">I am an engineer working for an anti-phishing security company and I confess I have had some -majorly- close calls from our training simulations. Everyone gets tired, distracted, or careless, not just unsophisticated people.</p>&mdash; Nathaniel Jones (@thenthj) <a href="https://twitter.com/thenthj/status/1037474559849652225?ref_src=twsrc%5Etfw">September 5, 2018</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">If I have to pick just one, the dumbest thing Hacker News believes about security is that phishing is a simplistic attack that only unsophisticated users fall for.</p><footer>&mdash; Thomas H. Ptacek (@tqbf) September 5, 2018</footer></blockquote>
+<blockquote class="tweet reply"><p lang="en" dir="ltr">I am an engineer working for an anti-phishing security company and I confess I have had some -majorly- close calls from our training simulations. Everyone gets tired, distracted, or careless, not just unsophisticated people.</p><footer>&mdash; Nathaniel Jones (@thenthj) <a href="https://twitter.com/thenthj/status/1037474559849652225">September 5, 2018</a></footer></blockquote>
 
    
 
@@ -41,24 +40,21 @@ If you still believe you can teach users to not click on links brainlessly, cons
 
 ### Exhibit A: 
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">This is the closest I&#39;ve ever come to falling for a Gmail phishing attack. If it hadn&#39;t been for my high-DPI screen making the image fuzzy… <a href="https://t.co/MizEWYksBh">pic.twitter.com/MizEWYksBh</a></p>&mdash; Tom Scott (@tomscott) <a href="https://twitter.com/tomscott/status/812265182646927361?ref_src=twsrc%5Etfw">December 23, 2016</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">This is the closest I&#39;ve ever come to falling for a Gmail phishing attack. If it hadn&#39;t been for my high-DPI screen making the image fuzzy… <a href="https://t.co/MizEWYksBh">pic.twitter.com/MizEWYksBh</a></p><footer>&mdash; Tom Scott (@tomscott) <a href="https://twitter.com/tomscott/status/812265182646927361">December 23, 2016</a></footer></blockquote>
   
    
 
 
 ### Exhibit B:
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">Phishing (or malware) Google Doc links that appear to come from people you may know are going around. DELETE THE EMAIL. DON&#39;T CLICK. <a href="https://t.co/fSZcS7ljhu">pic.twitter.com/fSZcS7ljhu</a></p>&mdash; zeynep tufekci (@zeynep) <a href="https://twitter.com/zeynep/status/859840026082988038?ref_src=twsrc%5Etfw">May 3, 2017</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">Phishing (or malware) Google Doc links that appear to come from people you may know are going around. DELETE THE EMAIL. DON&#39;T CLICK.</p><img src="/static/img/tweets/google-doc-phishing.webp" width="658" height="197" alt="Email saying that Joe Bernstein has shared a document on Google Docs, with an Open in Docs button. It is addressed to hhhhhhhhhhhhhh, with zeynep in bcc."><footer>&mdash; zeynep tufekci (@zeynep) <a href="https://twitter.com/zeynep/status/859840026082988038">May 3, 2017</a></footer></blockquote>
 
    
   
   
 ### Exhibit C:
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">How to make paranoid targets click on email link: send a short newsletter about upcoming training courses with small unsubscribe link</p>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/595953316858884096?ref_src=twsrc%5Etfw">May 6, 2015</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">How to make paranoid targets click on email link: send a short newsletter about upcoming training courses with small unsubscribe link</p><footer>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/595953316858884096">May 6, 2015</a></footer></blockquote>
   
   
 
@@ -82,8 +78,7 @@ In some other cases, you are being deceived by UI bugs:
    
   
 
-<blockquote class="twitter-tweet" data-lang="en"><p lang="en" dir="ltr">RT if you think the address bar should display an origin.  <a href="https://twitter.com/msftsecresponse?ref_src=twsrc%5Etfw">@msftsecresponse</a> says it shouldn&#39;t.  =( <a href="https://t.co/qv4fuGW2ct">pic.twitter.com/qv4fuGW2ct</a></p>&mdash; baseband javascript rce nightmare scenario (@randomdross) <a href="https://twitter.com/randomdross/status/704366020610228225?ref_src=twsrc%5Etfw">February 29, 2016</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">RT if you think the address bar should display an origin.  <a href="https://twitter.com/msftsecresponse">@msftsecresponse</a> says it shouldn&#39;t.  =(</p><img src="/static/img/tweets/edge-address-bar.webp" width="693" height="302" alt="Browser window with a tab titled Microsoft.com, an address bar that only says Search or enter web address, and a page that reads Not Microsoft.com."><footer>&mdash; baseband javascript rce nightmare scenario (@randomdross) <a href="https://twitter.com/randomdross/status/704366020610228225">February 29, 2016</a></footer></blockquote>
   
 
    
@@ -92,8 +87,7 @@ In other cases, it's the size of the screen what matters:
 
    
 
-<blockquote class="twitter-tweet" data-conversation="none" data-lang="en"><p lang="en" dir="ltr">Even the size of your screen matters: <a href="https://t.co/CXJhmhZs46">pic.twitter.com/CXJhmhZs46</a></p>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/1062127205797584896?ref_src=twsrc%5Etfw">November 12, 2018</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">Even the size of your screen matters: <a href="https://t.co/CXJhmhZs46">pic.twitter.com/CXJhmhZs46</a></p><footer>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/1062127205797584896">November 12, 2018</a></footer></blockquote>
 
    
 
@@ -101,7 +95,7 @@ And... it's not enough to only check the address bar *only once*, heh, what were
 
    
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/AXEXcV7m3ds" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+*(There was a [video](https://www.youtube.com/watch?v=AXEXcV7m3ds) here, which its owner has since made private.)*
 
   
 
@@ -109,8 +103,7 @@ Lastly, have you considered Mobile UI design principles? Real state is pricy so 
 
    
 
-<blockquote class="twitter-tweet" data-conversation="none" data-lang="en"><p lang="en" dir="ltr"><a href="https://twitter.com/randomdross?ref_src=twsrc%5Etfw">@randomdross</a> it seems the iOS Gmail app thinks the same <a href="https://t.co/Yl2aQ4y4lN">pic.twitter.com/Yl2aQ4y4lN</a></p>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/704809052359016448?ref_src=twsrc%5Etfw">March 1, 2016</a></blockquote>
-<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr"><a href="https://twitter.com/randomdross">@randomdross</a> it seems the iOS Gmail app thinks the same <a href="https://t.co/Yl2aQ4y4lN">pic.twitter.com/Yl2aQ4y4lN</a></p><footer>&mdash; Martín Obiols (@olemoudi) <a href="https://twitter.com/olemoudi/status/704809052359016448">March 1, 2016</a></footer></blockquote>
 
   
 
@@ -123,8 +116,8 @@ UPDATES
 
 * Update 28-4-2019 - This one exploits Mobile UI optimization of screen space. By hiding the Address Bar, mobile browsers expose themselves to redressing attacks that fool the user with fake Address Bars: [The Inception Bar](https://jameshfisher.com/2019/04/27/the-inception-bar-a-new-phishing-method/), a new phishing method
 
-<video width="100%" controls="" autoplay="" loop="" style="margin: 0 auto; border: 2px solid black;">
-  <source src="https://d33wubrfki0l68.cloudfront.net/783bd862c3df19b6fb4eac0b4f687d598c957891/a3915/assets/2019-04-27/demo.webm" type="video/webm">
+<video controls loop muted playsinline preload="metadata">
+  <source src="/static/video/inception-bar.webm" type="video/webm">
   Your browser does not support the video tag.
 </video>
 
@@ -135,7 +128,7 @@ There is also a great [quote](https://news.ycombinator.com/item?id=19770055) fro
 
 * Update 14-2-2019 - Another Example of hopelessness: this one is a fake popup resembling the "Login with Facebook" window that is used in most social logins. The popup is actually built as part of the original origin, thus having full access to the login form.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/nq1gnvYC144" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<figure class="video"><a href="https://www.youtube.com/watch?v=nq1gnvYC144" data-youtube="nq1gnvYC144"><img src="/static/img/facebook-popup-video.webp" width="1232" height="693" alt="Play video: Facebook Popup Phishing Page (Social Login)"></a><figcaption>Facebook Popup Phishing Page (Social Login), by Myki Security. It loads from YouTube when you press play.</figcaption></figure>
 
 
 

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- assign description = page.description | default: site.description %}
   {%- assign archive_note = "This content was originally posted as a Twitter Thread. Copied here for archive purposes. Please, forgive potential typos and the succinct writing style." %}
@@ -38,13 +39,8 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@{{ site.twitter_username }}">
   <meta name="twitter:creator" content="@{{ site.twitter_username }}">
-  {%- if page.content contains "twitter-tweet" %}
-  <script>
-    // Embedded tweets follow the colour scheme; widgets.js reads this tag.
-    if (matchMedia("(prefers-color-scheme: dark)").matches) {
-      document.head.insertAdjacentHTML("beforeend", '<meta name="twitter:widgets:theme" content="dark">');
-    }
-  </script>
+  {%- if page.content contains 'data-youtube' %}
+  <script src="/static/js/video.js" defer></script>
   {%- endif %}
 </head>
 <body>
@@ -60,6 +56,9 @@
   <main id="content">
 {{ content }}
   </main>
-  <footer class="site-footer">&copy; {{ site.author }}</footer>
+  <footer class="site-footer">
+    <p>&copy; {{ site.author }}</p>
+    <p>This page makes no third-party requests.</p>
+  </footer>
 </body>
 </html>

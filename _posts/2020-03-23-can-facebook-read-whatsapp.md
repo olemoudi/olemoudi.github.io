@@ -376,7 +376,7 @@ information to have. As you add features this problem gets worse._
 
 Safety and Privacy often are traded-off. Another take on this:
 
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">There are product design techniques that can reduce abuse without collecting data, but in a situation where you are dealing with intelligent adversaries, preventing abuse will generally require some reduction of privacy and user choice.</p>&mdash; Alex Stamos (@alexstamos) <a href="https://twitter.com/alexstamos/status/1115628846424838144?ref_src=twsrc%5Etfw">April 9, 2019</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="tweet"><p lang="en" dir="ltr">There are product design techniques that can reduce abuse without collecting data, but in a situation where you are dealing with intelligent adversaries, preventing abuse will generally require some reduction of privacy and user choice.</p><footer>&mdash; Alex Stamos (@alexstamos) <a href="https://twitter.com/alexstamos/status/1115628846424838144">April 9, 2019</a></footer></blockquote>
 
 **UPDATE 25/5/2020**
 

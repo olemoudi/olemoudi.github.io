@@ -81,7 +81,8 @@ time { color: var(--text-2); font-size: var(--fs-small); white-space: nowrap; }
 .site-header a:hover, .site-header nav [aria-current] { text-decoration: underline; }
 .site-header nav { display: flex; gap: 1.25rem; }
 .site-name { font-weight: 600; }
-.site-footer { margin-top: 5rem; padding-bottom: 2rem; color: var(--text-2); font-size: var(--fs-small); }
+.site-footer p { margin: 0; }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; margin-top: 5rem; padding-bottom: 2rem; color: var(--text-2); font-size: var(--fs-small); }
 
 /* Home */
 .intro { display: flex; gap: 1.5rem; align-items: flex-start; }
@@ -181,9 +182,28 @@ time { color: var(--text-2); font-size: var(--fs-small); white-space: nowrap; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: var(--fs-small); }
 .prose th, .prose td { padding: .5rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 
+.prose .tweet { padding: 1rem 1.25rem; border-radius: .5rem; background: var(--surface-2); color: var(--text); }
+.prose .tweet p { margin-bottom: .5rem; }
+.prose .tweet footer { color: var(--text-2); font-size: var(--fs-small); }
+.prose .tweet img { margin: .75rem auto; border-radius: .25rem; }
+.prose .tweet.reply { margin: -1rem 0 1.5rem 1.25rem; }
+
+.prose video { display: block; width: 100%; border: 1px solid var(--line); margin: 1.5rem 0; }
+.video { margin: 1.5rem 0; }
+.video a { position: relative; display: block; }
+.video a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: auto;
+  border-radius: 50%;
+  background: rgb(0 0 0 / .8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 60%;
+}
+.video a:hover::after { background-color: #000; }
+.video figcaption { margin-top: .5rem; color: var(--text-2); font-size: var(--fs-small); line-height: 1.4; }
+
 @media print {
   .site-header nav, #search, .related, .post-nav { display: none; }
 }
-
-/* When X no longer serves a tweet, its script puts a "Not found" box above the quoted text: keep only the text */
-.twitter-tweet-rendered:has(+ blockquote.twitter-tweet) { display: none !important; }
