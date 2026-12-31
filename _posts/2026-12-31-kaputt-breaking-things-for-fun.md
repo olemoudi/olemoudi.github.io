@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Kaputt: breaking things for fun"
-date: 2026-12-31 00:30:00 +0100
+date: 2026-12-31 01:30:00 +0100
 categories: [resilience]
 image: kaputt-doom.webp
 ---
