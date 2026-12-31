@@ -6,6 +6,8 @@ categories: [privacy, awareness]
 image: ciberdefensa-celebridades.jpg
 ---
 
+*Update: there is now an [English edition](https://ciberdefensavip.es/en/index.html) of the book.*
+
 [![Cover of the book Ciberdefensa Personal para Celebridades](/static/img/ciberdefensa-celebridades.webp){: width="554" height="718" style="width: 20rem"}](https://ciberdefensavip.es/)
 
 It's finally out. [Ciberdefensa Personal para Celebridades](https://ciberdefensavip.es/) (*Digital Security for Celebrities*) is a guide, written in Spanish, for people who are especially exposed and have no technical background.
@@ -25,5 +27,3 @@ That makes 24 chapters, with a quick reference guide at the end of each part and
 If you expect a guarantee that you will never get hacked, I'm afraid I don't have one. What you will find is the reasoning behind each piece of advice, so you can decide which ones deserve the hassle in your case. And no, you don't need to be famous. Most of it applies just as well to people who iron their own shirts.
 
 You can read the prologue and a couple of chapters for free at [ciberdefensavip.es](https://ciberdefensavip.es/), where you will also find the link to buy it.
-
-*Update: there is now an [English edition](https://ciberdefensavip.es/en/index.html) too.*
