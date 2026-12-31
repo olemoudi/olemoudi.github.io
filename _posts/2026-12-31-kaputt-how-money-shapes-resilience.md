@@ -22,13 +22,13 @@ A blackout is only one of the options. You can also cut the fibre of a shop, bri
 
 [![The list of catastrophes in Kaputt: breakdowns, overload, attacks and participants going down](/static/img/kaputt-faults.webp){: width="1900" height="552"}](/kaputt/)
 
-There are also a messaging platform and a video one to ruin. Some catastrophes are survivable. Ransomware without backups is not one of them:
+There are also a messaging platform and a video one to ruin. Some catastrophes are survivable. Ransomware without backups may well not be one of them:
 
 [![Kaputt after a ransomware attack without backups: In this scenario, the platform does not survive](/static/img/kaputt-doom.webp){: width="1920" height="1365"}](/kaputt/)
 
 Money is not everything, though. Some design decisions help without spending more, such as not retrying all at once or not waiting for somebody who is stuck. You can try the same catastrophe without each idea and with it:
 
-[![The section Money is not everything in Kaputt: six ideas, each with two buttons to try it](/static/img/kaputt-ideas.webp){: width="1900" height="643"}](/kaputt/)
+[![The section Money is not everything in Kaputt: seven ideas, each with two buttons to try it](/static/img/kaputt-ideas.webp){: width="1900" height="883"}](/kaputt/)
 
 Don't look for much purpose in it. It is a visual experiment to kill some time, reality is far messier and I would not take it to a budget meeting. That said, there is a techie view with more detail and more ways to break things, in case you get hooked.
 
