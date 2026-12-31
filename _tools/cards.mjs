@@ -13,7 +13,7 @@ const types = { ".jpg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"
 const picture = (file) => dataUrl(file, types[path.extname(file)]);
 
 // Screenshots full of text look broken when cropped: these cards show only the title.
-const titleOnly = ["plutonium.jpg", "openredirs.png", "sagan.png", "sagan-home.webp"];
+const titleOnly = ["plutonium.jpg", "openredirs.png", "sagan.png", "sagan-home.webp", "kaputt-doom.webp", "kaputt-low.webp"];
 
 const cards = fs.readdirSync(path.join(root, "_posts")).map((name) => {
   const text = fs.readFileSync(path.join(root, "_posts", name), "utf8");
